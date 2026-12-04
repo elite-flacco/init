@@ -129,7 +129,7 @@ async function callAI(
 
     try {
       const response = await openai.responses.create({
-        model: config.model || "gpt-4o-2024-08-06",
+        model: config.model || "gpt-6-luna",
         input: [{ role: "user", content: prompt }],
         text: {
           format: {
@@ -166,7 +166,7 @@ async function callAI(
         "anthropic-version": "2023-06-01",
       },
       body: JSON.stringify({
-        model: config.model || "claude-3-sonnet-20240229",
+        model: config.model || "claude-sonnet-5-5",
         max_tokens: config.maxTokens,
         messages: [{ role: "user", content: prompt }],
       }),

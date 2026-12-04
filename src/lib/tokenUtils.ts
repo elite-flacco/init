@@ -50,6 +50,7 @@ export function calculateMaxTokensForRequest(
  */
 export const MODEL_TOKEN_LIMITS = {
   // OpenAI Models
+  "gpt-6-luna": 1050000,
   "gpt-4": 8192,
   "gpt-4-32k": 32768,
   "gpt-4-turbo": 128000,
@@ -58,6 +59,7 @@ export const MODEL_TOKEN_LIMITS = {
   "gpt-3.5-turbo-16k": 16384,
 
   // Anthropic Models
+  "claude-sonnet-5-5": 200000,
   "claude-3-haiku": 200000,
   "claude-3-sonnet": 200000,
   "claude-3-opus": 200000,

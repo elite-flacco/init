@@ -40,7 +40,7 @@ async function callAI(prompt: string, maxTokens?: number): Promise<string> {
       body: JSON.stringify({
         model: config.model,
         messages: [{ role: "user", content: prompt }],
-        max_tokens: actualMaxTokens,
+        max_completion_tokens: actualMaxTokens,
         temperature: config.temperature,
       }),
       signal: controller.signal,
@@ -68,7 +68,7 @@ async function callAI(prompt: string, maxTokens?: number): Promise<string> {
         "anthropic-version": "2023-06-01",
       },
       body: JSON.stringify({
-        model: config.model || "claude-3-sonnet-20240229",
+        model: config.model || "claude-sonnet-5-5",
         max_tokens: actualMaxTokens,
         messages: [{ role: "user", content: prompt }],
       }),

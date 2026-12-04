@@ -207,7 +207,7 @@ OPENAI_API_KEY=your_openai_key     # For OpenAI services
 ANTHROPIC_API_KEY=your_anthropic_key # For Anthropic services
 
 # AI Settings
-AI_MODEL=gpt-4
+AI_MODEL=gpt-6-luna
 AI_MAX_TOKENS=8000
 AI_TEMPERATURE=0.7
 AI_BASE_URL=                       # Optional: Custom OpenAI-compatible endpoint
@@ -283,3 +283,7 @@ This project includes Claude Code integration for enhanced development workflow:
 - **GET /api/user/destinations/[id]** - Get specific destination details
 - **PUT /api/user/destinations/[id]** - Update destination notes
 - **DELETE /api/user/destinations/[id]** - Remove saved destination
+
+## Model retirement migration (December 2026)
+
+Set `AI_MODEL=gpt-6-luna` when using `AI_PROVIDER=openai`, then redeploy Tripwise. The Anthropic default is `claude-sonnet-5-5`. GPT-6 requests omit temperature; Chat Completions uses `max_completion_tokens`.

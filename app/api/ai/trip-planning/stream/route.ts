@@ -606,7 +606,7 @@ export async function POST(request: NextRequest) {
 
           // Use OpenAI's Responses API - purpose-built for structured streaming outputs
           respStream = await openai.responses.stream({
-            model: config.model || "gpt-4o-2024-08-06",
+            model: config.model || "gpt-6-luna",
             input: [{ role: "user", content: prompt }],
             text: {
               format: {

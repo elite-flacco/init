@@ -65,7 +65,7 @@ async function callAI(prompt: string, maxTokens?: number): Promise<string> {
           body: JSON.stringify({
             model: config.model,
             messages: [{ role: "user", content: prompt }],
-            max_tokens: actualMaxTokens,
+            max_completion_tokens: actualMaxTokens,
             ...(modelSupportsTemperature(config.model || "") && {
               temperature: config.temperature,
             }),
@@ -107,7 +107,7 @@ async function callAI(prompt: string, maxTokens?: number): Promise<string> {
           "anthropic-version": "2023-06-01",
         },
         body: JSON.stringify({
-          model: config.model || "claude-3-sonnet-20240229",
+          model: config.model || "claude-sonnet-5-5",
           max_tokens: actualMaxTokens,
           messages: [{ role: "user", content: prompt }],
         }),
@@ -638,7 +638,7 @@ export async function POST(request: NextRequest) {
       );
 
       const prompt = chunk.prompt(body);
-      const modelLimit = getModelTokenLimit(config.model || "gpt-4");
+      const modelLimit = getModelTokenLimit(config.model || "gpt-6-luna");
       const maxTokens = calculateMaxTokensForRequest(
         prompt,
         modelLimit,

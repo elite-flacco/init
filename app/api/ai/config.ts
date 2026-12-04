@@ -13,7 +13,7 @@ export interface AIConfig {
 
 export const defaultAIConfig: AIConfig = {
   provider: "mock", // Start with mock for development
-  model: "gpt-4",
+  model: "gpt-6-luna",
   maxTokens: 8000, // Increased for comprehensive travel plans
   temperature: 0.7,
   // Chunking defaults
@@ -24,6 +24,7 @@ export const defaultAIConfig: AIConfig = {
 
 // Models that don't support temperature parameter
 const MODELS_WITHOUT_TEMPERATURE = [
+  "gpt-6",
   "gpt-5-mini",
   "gpt-5-nano",
   "o1-mini",
@@ -40,14 +41,17 @@ export const modelSupportsTemperature = (model?: string): boolean => {
 };
 
 export const getAIConfig = (): AIConfig => {
+  const provider =
+    (process.env.AI_PROVIDER as AIConfig["provider"]) ||
+    defaultAIConfig.provider;
   return {
     ...defaultAIConfig,
     apiKey: process.env.OPENAI_API_KEY || process.env.ANTHROPIC_API_KEY,
-    provider:
-      (process.env.AI_PROVIDER as AIConfig["provider"]) ||
-      defaultAIConfig.provider,
+    provider,
     baseUrl: process.env.AI_BASE_URL,
-    model: process.env.AI_MODEL || defaultAIConfig.model,
+    model:
+      process.env.AI_MODEL ||
+      (provider === "anthropic" ? "claude-sonnet-5-5" : defaultAIConfig.model),
     maxTokens: process.env.AI_MAX_TOKENS
       ? parseInt(process.env.AI_MAX_TOKENS)
       : defaultAIConfig.maxTokens,
