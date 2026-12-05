@@ -16,7 +16,7 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
-    "@anthropic-ai/claude-code": "^2.1.332",
+    "@anthropic-ai/claude-code": "^2.1.334",
     "@supabase/supabase-js": "^2.119.2",
     "@types/jspdf": "^2.0.0",
     "clsx": "^2.1.1",
