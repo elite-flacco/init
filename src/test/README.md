@@ -24,20 +24,17 @@ This directory contains the testing setup and utilities for the Travel AI applic
 ## Running Tests
 
 ```bash
-# Run all tests in watch mode
+# Run all tests
 npm test
 
-# Run tests once
-npm run test:run
-
-# Run tests with UI
-npm run test:ui
+# Run tests in watch mode
+npm run test:watch
 
 # Run tests with coverage
 npm run test:coverage
 
 # Run specific test file
-npx vitest src/services/__tests__/basic.test.ts
+npx jest src/services/__tests__/basic.test.ts
 ```
 
 ## Test Features
@@ -69,7 +66,7 @@ The test suite includes comprehensive mock data for:
 
 Tests are configured with:
 
-- **Vitest** as the test runner
+- **Jest** as the test runner
 - **jsdom** environment for component testing
 - **@testing-library/react** for component testing utilities
 - **Global mocks** for fetch and React
@@ -82,7 +79,7 @@ When adding new tests:
 1. **Import test utilities**:
 
    ```typescript
-   import { describe, it, expect, beforeEach, vi } from "vitest";
+   import { describe, it, expect, beforeEach, jest } from "@jest/globals";
    import {
      mockTravelerTypes,
      mockDestinations,
@@ -143,6 +140,6 @@ When adding new tests:
 ### Debug Tips
 
 - Use `console.log` sparingly in tests
-- Use Vitest UI (`npm run test:ui`) for better debugging experience
+- Use `npm run test:watch` for a faster edit-and-rerun loop
 - Check mock data in `src/test/mocks.ts` if tests fail unexpectedly
 - Verify environment variables are set correctly in `setup.ts`

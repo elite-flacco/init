@@ -27,7 +27,7 @@ This is a **Next.js 15 full-stack application** using the App Router:
 - **Database**: Supabase PostgreSQL with Row Level Security (RLS)
 - **Authentication**: Supabase Auth with JWT tokens
 - **AI Integration**: OpenAI and Anthropic API support with streaming capabilities
-- **Testing**: Vitest with React Testing Library
+- **Testing**: Jest with React Testing Library
 - **Styling**: Tailwind CSS with custom animations
 
 ## 🚀 Getting Started
@@ -172,10 +172,10 @@ src/                               # Shared frontend code
 - **Supabase** - Database and authentication
 - **Tailwind CSS** - Styling framework
 - **Framer Motion** - Animations
-- **Vitest** - Testing framework
+- **Jest** - Testing framework
 - **OpenAI/Anthropic APIs** - AI services with streaming support
 - **Lucide React** - Icons
-- **jsPDF & html2canvas** - PDF export
+- **jsPDF** - PDF export
 - **Pixabay/Unsplash APIs** - Dynamic destination images
 - **ESLint** - Code linting
 
@@ -228,11 +228,8 @@ NEXT_PUBLIC_GA_MEASUREMENT_ID=your_ga_id # Google Analytics
 # Run tests
 npm test
 
-# Run tests with UI
-npm run test:ui
-
-# Run tests once
-npm run test:run
+# Run tests in watch mode
+npm run test:watch
 
 # Run tests with coverage
 npm run test:coverage
@@ -244,7 +241,7 @@ This project includes Claude Code integration for enhanced development workflow:
 
 - **Type checking**: Automatic TypeScript compilation checks
 - **Code formatting**: ESLint integration
-- **Testing**: Comprehensive test suite with Vitest
+- **Testing**: Comprehensive test suite with Jest
 
 ### Configuration Files
 
@@ -252,7 +249,7 @@ This project includes Claude Code integration for enhanced development workflow:
 - `tailwind.config.js` - Tailwind CSS configuration
 - `postcss.config.js` - PostCSS configuration
 - `tsconfig.json` - TypeScript configuration
-- `vitest.config.ts` - Testing configuration
+- `jest.config.js` - Testing configuration
 - `CLAUDE.md` - Project documentation for Claude Code
 
 ## 🔌 API Routes

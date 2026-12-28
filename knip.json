@@ -1,0 +1,15 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": ["app/**/*.{ts,tsx}", "src/**/*.{ts,tsx}"],
+  "project": ["app/**/*.{ts,tsx,css}", "src/**/*.{ts,tsx,css}"],
+  "ignore": ["eslint.config.js.backup", "src/vite-env.d.ts"],
+  "ignoreDependencies": [
+    "jsdom",
+    "@eslint/js",
+    "@next/eslint-plugin-next",
+    "eslint-plugin-react-hooks",
+    "eslint-plugin-react-refresh",
+    "globals",
+    "typescript-eslint"
+  ]
+}
