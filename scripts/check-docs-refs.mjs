@@ -2,13 +2,7 @@
 /**
  * Fail when markdown docs mention npm scripts or src/ paths that do not exist.
  */
-import {
-  existsSync,
-  globSync,
-  readdirSync,
-  readFileSync,
-  statSync,
-} from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const ROOT = process.cwd();
@@ -97,10 +91,38 @@ function walkMarkdown(dir) {
   return files;
 }
 
+function globToRegExp(pattern) {
+  const escaped = pattern
+    .replace(/[.+^${}()|[\]\\]/g, "\\$&")
+    .replace(/\*\*/g, "<<<GLOBSTAR>>>")
+    .replace(/\*/g, "[^/]*")
+    .replace(/<<<GLOBSTAR>>>/g, ".*");
+  return new RegExp(`^${escaped}$`);
+}
+
+function walkFiles(dir, files = []) {
+  for (const entry of readdirSync(dir)) {
+    if (SKIP_DIRS.has(entry)) continue;
+    const fullPath = join(dir, entry);
+    const stats = statSync(fullPath);
+    if (stats.isDirectory()) {
+      walkFiles(fullPath, files);
+    } else {
+      files.push(relative(ROOT, fullPath).replaceAll("\\", "/"));
+    }
+  }
+  return files;
+}
+
+function globMatches(pattern) {
+  const matcher = globToRegExp(pattern);
+  return walkFiles(ROOT).some((file) => matcher.test(file));
+}
+
 function srcPathExists(rawPath) {
   const cleaned = rawPath.replace(/[.,;:]+$/, "");
   if (cleaned.includes("*")) {
-    return globSync(cleaned, { cwd: ROOT }).length > 0;
+    return globMatches(cleaned);
   }
   const absolute = join(ROOT, cleaned);
   if (existsSync(absolute)) return true;
