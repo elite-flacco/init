@@ -13,16 +13,15 @@
     "test:coverage": "jest --coverage",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "knip": "knip --dependencies",
+    "check:docs": "node scripts/check-docs-refs.mjs",
+    "check:workflows": "node scripts/check-claude-action-pin.mjs"
   },
   "dependencies": {
-    "@anthropic-ai/claude-code": "^2.1.357",
     "@supabase/supabase-js": "^2.121.0",
-    "@types/jspdf": "^2.0.0",
     "clsx": "^2.1.1",
-    "dotenv": "^18.0.10",
     "framer-motion": "^15.0.3",
-    "html2canvas": "^1.4.1",
     "jspdf": "^4.2.1",
     "lucide-react": "^1.96.0",
     "next": "16.5.3",
@@ -33,6 +32,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.2",
+    "@jest/globals": "^30.5.2",
     "@next/eslint-plugin-next": "^16.5.3",
     "@tailwindcss/aspect-ratio": "^0.4.2",
     "@tailwindcss/forms": "^0.5.11",
@@ -54,6 +54,7 @@
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
     "jsdom": "^31.3.0",
+    "knip": "^6.59.0",
     "postcss": "^8.5.35",
     "prettier": "^3.10.3",
     "tailwindcss": "^3.4.17",

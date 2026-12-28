@@ -17,13 +17,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Testing
 
 - **Run tests**: `npm test`
-- **Run tests with UI**: `npm run test:ui`
-- **Run tests once**: `npm run test:run`
+- **Run tests in watch mode**: `npm run test:watch`
 - **Run tests with coverage**: `npm run test:coverage`
 
 ### Test Structure
 
-The project uses Vitest for testing with the following test files:
+The project uses Jest for testing with the following test files:
 
 - `src/services/__tests__/aiDestinationService.test.ts` - Tests for destination recommendation AI service
 - `src/services/__tests__/aiTripPlanningService.test.ts` - Tests for trip planning AI service
